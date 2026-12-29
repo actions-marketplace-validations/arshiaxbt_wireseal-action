@@ -7,8 +7,9 @@ branding:
 
 inputs:
   wireseal-api-key:
-    description: 'Your personal Wireseal API key (wsl_live_...) stored as a GitHub Actions secret.'
-    required: true
+    description: 'Your personal Wireseal API key (wsl_live_...) stored as a GitHub Actions secret. When empty (e.g. fork PRs without secrets), the action skips cleanly and exits 0.'
+    required: false
+    default: ''
   model:
     description: 'Wireseal model slug or alias with optional composable modifiers.'
     required: false
@@ -34,7 +35,7 @@ inputs:
     required: false
     default: ''
   api-base-url:
-    description: 'Wireseal OpenAI-compatible API base URL (override when using a self-hosted Wireseal gateway).'
+    description: 'Wireseal OpenAI-compatible API base URL (HTTPS required, override for self-hosted Wireseal gateways).'
     required: false
     default: 'https://api.wireseal.dev/v1'
   github-token:
